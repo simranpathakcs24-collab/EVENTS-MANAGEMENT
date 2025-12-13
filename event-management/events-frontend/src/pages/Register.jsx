@@ -1,0 +1,93 @@
+import React, { useState } from "react";
+import api from "../api";
+import { saveAuth } from "../utils/auth";
+import { useNavigate } from "react-router-dom";
+
+export default function Register() {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("customer");
+  const [err, setErr] = useState("");
+  const navigate = useNavigate();
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setErr("");
+
+    try {
+      const res = await api.post("/auth/register", {
+        username,
+        email,
+        password,
+        role,
+      });
+
+      saveAuth(res.data);
+      navigate("/");
+    } catch (error) {
+      setErr(error.response?.data?.errors?.[0]?.msg || "Registration failed");
+    }
+  };
+
+  return (
+    <div
+      className="min-h-screen bg-cover bg-center p-10" style={{ backgroundImage:
+          "url('https://thumbs.dreamstime.com/b/wedding-planner-notebook-colorful-floral-background-event-preparation-glasses-coffee-stationery-arrangement-organization-398666387.jpg?auto=format&fit=crop&w=1600&q=80')",
+      }}
+    >
+    <div className="max-w-md mx-auto mt-10 backdrop-blur-lg p-8 rounded-xl shadow-lg border-black lg animate-fadeIn hover:scale-105 transition-transform" style={{backgroundColor:"lightcoral",padding:'10px',borderRadius:'10px'}}>
+     <h2 className="text-4xl font-semibold mb-6 text-center" >CREATE NEW ACCOUNT</h2>
+      {err && (
+        <div className="bg-red-100 text-red-700 p-3 mb-4 rounded border border-red-300">
+          {err}
+        </div>
+      )}
+
+      <form onSubmit={submit} className="flex flex-col gap-4" >
+        <input
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="USERNAME (min 3 chars)"
+          className="w-full p-2 border rounded-lg"
+          required
+        />
+
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="EMAIL-ID"
+          type="email"
+          className="w-full p-2 border rounded-lg"
+          required
+        />
+
+        <input
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="PASSWORD (min 8 chars)"
+          type="password"
+          className="w-full p-2 border rounded-lg"
+          required
+        />
+
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+          className="w-full p-2 border rounded-lg"
+        >
+          <option value="customer">CUSTOMER</option>
+          <option value="manager">MANAGER</option>
+        </select>
+
+        <button
+          className="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+        >
+          REGISTER
+        </button>
+      </form>
+    </div>
+    </div>
+  
+  );
+}
