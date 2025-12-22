@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small helpers
+body { @apply  font-primary tracking-wide text-gray-900 transition-all duration-300; } */
+
+body {
+  font-family: 'Montserrat','Poppins' ,sans-serif;
+}
+
+/* HERO SECTION */
+.hero-container {
+  height: 100vh;
+ background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20211201/pngtree-background-keren-estetik-untuk-latar-mentahan-aesthetic-image_918300.png?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-overlay {
+  height: 100%;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.185)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  text-align: center;
+  color: lightseagreen;
+  padding: 2rem;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: auto;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.hero-btn {
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hero-btn.primary {
+  background: #eb2550;
+  color: white;
+}
+
+.hero-btn.primary:hover {
+ background: white;
+  color: black;
+
+  transform: translateY(-3px);
+}
+
+.hero-btn.secondary {
+  border: 2px solid rgba(255, 255, 255, 0);
+   background: #eb2550;
+  color:white;
+}
+
+.hero-btn.secondary:hover {
+  background: white;
+  color: black;
+}
+
+/* ANIMATION */
+.animate-fadeIn {
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s ease forwards;
+}
+
